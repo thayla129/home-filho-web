@@ -1,0 +1,462 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 90px;
+    background: linear-gradient(180deg, #F4A261 0%, #E76F51 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo-space {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logo-space:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.logo-space::after {
+    content: "LOGO";
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.sidebar-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.icon-item {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    color: white;
+}
+
+.icon-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.icon-item.active {
+    background-color: #E79E21;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 158, 33, 0.3);
+}
+
+.notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background-color: #ff4757;
+    border-radius: 50%;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    max-width: 600px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #F4A261;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 45px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #F4A261;
+}
+
+.user-icon {
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: 2px solid #F4A261;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #F4A261;
+}
+
+.user-icon:hover {
+    background-color: #F4A261;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    height: calc(100vh - 140px);
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Welcome Card */
+.welcome-card {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.welcome-card h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.welcome-card p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Quick Access Card */
+.quick-access-card {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.quick-access-card h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #666;
+}
+
+.quick-link:hover {
+    background-color: #f8f9fa;
+    color: #F4A261;
+}
+
+.quick-link.clicked {
+    background-color: #E79E21;
+    color: white;
+}
+
+.quick-link svg {
+    color: #F4A261;
+    transition: color 0.3s ease;
+}
+
+.quick-link.clicked svg {
+    color: white;
+}
+
+/* User Info Card */
+.user-info-card {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.user-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #F4A261;
+}
+
+.user-header h2 {
+    font-size: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+.user-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    background-color: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F4A261;
+}
+
+.user-text h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.user-text p {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.student-badge {
+    background-color: #F4A261;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.user-meta {
+    display: flex;
+    gap: 30px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    font-size: 14px;
+}
+
+.meta-item svg {
+    color: #F4A261;
+}
+
+/* Institutions Card */
+.institutions-card {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.institutions-card h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.institutions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.institution-item {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333;
+    font-weight: 500;
+}
+
+.institution-item:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+}
+
+.institution-item.clicked {
+    background-color: #E79E21;
+    color: white;
+    border-color: #E79E21;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+    }
+    
+    .welcome-card {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    
+    .quick-access-card {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    .user-info-card {
+        grid-column: 1;
+        grid-row: 3;
+    }
+    
+    .institutions-card {
+        grid-column: 1;
+        grid-row: 4;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .search-container {
+        max-width: none;
+    }
+}
+
+
+/* --- COLE ISTO NO FINAL DO styles.css --- */
+
+/* Grid: esquerda maior, direita menor; linhas com alturas definidas para ficar igual à segunda imagem */
+.main-content .content-grid {
+    grid-template-columns: 1.9fr 1fr !important;
+    grid-template-rows: 230px 300px !important; /* ajuste 230 / 300 se quiser mais alto/baixo */
+    gap: 24px !important;
+    height: calc(100vh - 140px) !important;
+    align-items: stretch !important;
+  }
+  
+  /* Todos os cards ocupam 100% da célula do grid */
+  .main-content .content-grid .card {
+    height: 100% !important;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 28px;
+    border-radius: 14px;
+  }
+  
+  /* Posicionamento explícito dos 4 cards (garante que fiquem no lugar certo) */
+  .welcome-card      { grid-column: 1 / 2; grid-row: 1 / 2; }
+  .quick-access-card { grid-column: 2 / 3; grid-row: 1 / 2; align-self: start; }
+  .user-info-card    { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .institutions-card { grid-column: 2 / 3; grid-row: 2 / 3; }
+  
+  /* Aparência: sombra e remoção de borda fina para efeito mais "clean" */
+  .card {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12) !important;
+    border: none !important;
+  }
+  
+  /* Pequenos ajustes tipográficos para parecer mais com a segunda imagem */
+  .welcome-card h1 { font-size: 30px; margin-bottom: 12px; font-weight: 700; color: #1f2d3d; }
+  
+  /* Responsivo: em telas menores volta pra pilha vertical mantendo alturas mínimas */
+  @media (max-width: 1024px) {
+    .main-content .content-grid {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto auto auto !important;
+      height: auto !important;
+    }
+    .main-content .content-grid .card { min-height: 140px; }
+  }
+  
